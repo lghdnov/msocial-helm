@@ -1,0 +1,19 @@
+apiVersion: v2
+name: msocial
+description: A Helm chart for msocial Spring Boot application
+type: application
+version: 0.1.0
+appVersion: "0.0.1-SNAPSHOT"
+home: https://github.com/lghdnov/msocial
+sources:
+  - https://github.com/lghdnov/msocial
+maintainers:
+  - name: msocial
+    email: msocial@example.com
+dependencies:
+  - name: postgresql
+    version: 16.x.x
+    repository: oci://registry-1.docker.io/bitnamicharts
+    condition: postgresql.enabled
+    tags:
+      - postgresql

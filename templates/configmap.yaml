@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "msocial.fullname" . }}
+  labels:
+    {{- include "msocial.labels" . | nindent 4 }}
+data:
+  server-port: {{ .Values.app.serverPort | quote }}
+  log-level: {{ .Values.app.logLevel | quote }}
+  storage-type: {{ .Values.app.storage.type | quote }}
